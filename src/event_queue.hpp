@@ -5,18 +5,11 @@
 #include <array>
 #include <cstdint>
 
-enum class EventType {
-    NotePress, // an LED note key pad was pressed
-    EncoderUpdate, // an encoder was rotated
-    GenericButton, // a button was pressed, not an encoder nor a note, but just a button that controls a setting
-    EventQueueError
-};
 
 // generic event queue for button + encoder events
 struct Event {
-    EventType kind;
-    int8_t id;
-    int8_t value;
+    int8_t id;      // an identifer for the button
+    int8_t value;   // the value from the event
 };
 
 // FIFO buffer for key press events. I used std::array here to perevent runtime dynamic allocation, this helps it stay performant

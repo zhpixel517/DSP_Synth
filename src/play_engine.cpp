@@ -2,6 +2,7 @@
 #include "event_queue.hpp"
 #include "play_engine.hpp"
 #include "config.hpp"
+#include "button_logic.hpp"
 
 PlayEngine::PlayEngine() {
     // // Left: sines 0-3, 4-7, 8-11, 12
@@ -64,7 +65,7 @@ void PlayEngine::audioInit() {
   AudioMixer4* L[4] = {&leftMixer1, &leftMixer2, &leftMixer3, &leftMixer4};
   AudioMixer4* R[4] = {&rightMixer1, &rightMixer2, &rightMixer3, &rightMixer4};
 
-  for (int i = 0; i < NUM_KEYS; i++) {
+  for (int i = 0; i < NUM_NOTE_KEYS; i++) {
     new AudioConnection(sine[i], 0, *L[i / 4], i % 4);
     new AudioConnection(sine[i], 0, *R[i / 4], i % 4);
   }
@@ -102,7 +103,7 @@ void PlayEngine::audioInit() {
   masterLeft.gain(2, gainSetting);  masterLeft.gain(3, gainSetting);
   masterRight.gain(2, gainSetting); masterRight.gain(3, gainSetting);
 
-  for (int i = 0; i < NUM_KEYS; i++) {
+  for (int i = 0; i < NUM_NOTE_KEYS; i++) {
     sine[i].begin(WAVEFORM_SAWTOOTH);
     
     // Different options for waves
@@ -114,7 +115,7 @@ void PlayEngine::audioInit() {
     // WAVEFORM_BANDLIMIT_SQUARE
     // WAVEFORM_BANDLIMIT_SAWTOOTH
     
-    PlayEngine::setKeyFrequency(i, buttonFrequencies[i].frequency);
+    PlayEngine::setKeyFrequency(i, noteFrequencies[i]);
     PlayEngine::setKeyAmplitude(i, 0.0);
   }
 }
@@ -143,29 +144,36 @@ void PlayEngine::applyPitch() {
   float ratio = pow(2.0, pitchStepCounter / 12.0);
 
   for (int i = 0; i < NUM_KEYS; i++) {
-    setKeyFrequency(i, buttonFrequencies[i].frequency * ratio);   // notes
+    setKeyFrequency(i, noteFrequencies[i] * ratio);   // notes
   }
 //   PlayEngine::setSongSpeed(ratio);                                  // songs
 }
 
 void PlayEngine::handlePitchUp(DebouncedButton* button) {
 
-  int pitchesCount = sizeof(buttonFrequencies) / sizeof(buttonFrequencies[0]); 
-
-  if (button->pressed() && pitchStepCounter < pitchesCount) {
+  if (button->pressed() && pitchStepCounter < NUM_NOTE_KEYS) {
     pitchStepCounter++;
     applyPitch();
   }
 }
 
 void PlayEngine::handlePitchDown(DebouncedButton* button) {
-  int pitchesCount = sizeof(buttonFrequencies) / sizeof(buttonFrequencies[0]); 
 
-  if (button->pressed() && pitchStepCounter > -pitchesCount) {
+  if (button->pressed() && pitchStepCounter > -NUM_NOTE_KEYS) {
     pitchStepCounter--;
     applyPitch();
   }
 }
+
+void PlayEngine::togglePlayNote(uint8_t oscillator_number, uint8_t pressed) {
+  if(oscillator_number >= NUM_NOTE_KEYS) printf("oscillator number is higher than available oscillator count");
+  if (pressed) {
+    setKeyAmplitude(oscillator_number, 0.7); // todo: need global volume control
+  } else {
+    setKeyAmplitude(oscillator_number, 0.0);
+  }
+}
+
 
 // void PlayEngine::handleKeyEvents(EventQueue& event_queue, PlayEngine playEngine) {
 //   Event e;

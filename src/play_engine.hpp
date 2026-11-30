@@ -1,12 +1,13 @@
 #pragma once
-#include "header.hpp"
+#include "config.hpp"
 #include "event_queue.hpp"
+#include <Audio.h>
 
 #define GRANULAR_MEMORY_SIZE 12800
 
 class PlayEngine {
     private:
-        AudioSynthWaveform sine[NUM_KEYS];
+        AudioSynthWaveform sine[NUM_NOTE_KEYS];
 
         AudioMixer4 leftMixer1, leftMixer2, leftMixer3, leftMixer4;
         AudioMixer4 rightMixer1, rightMixer2, rightMixer3, rightMixer4;
@@ -32,6 +33,8 @@ class PlayEngine {
 
         void handlePitchUp(DebouncedButton* button); // transpose up 1 octave
         void handlePitchDown(DebouncedButton* button); // transpose down 1 octave
+
+        void togglePlayNote(uint8_t oscillator_number, uint8_t pressed);
 
         void audioInit();
         void setKeyFrequency(int key, float freq);

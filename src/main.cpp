@@ -1,4 +1,3 @@
-#include "button_logic.hpp"
 #include "event_queue.hpp"
 #include "header.hpp"
 
@@ -22,9 +21,9 @@ void setup() {
   displayInit();
   playEngine.audioInit();
 
-  for (int i = 0; i < NUM_KEYS; i++) {
-    pinMode(buttonFrequencies[i].pin, INPUT_PULLUP);
-  }
+  // for (int i = 0; i < NUM_KEYS; i++) {
+  //   pinMode(buttonFrequencies[i].pin, INPUT_PULLUP);
+  // }
 
   pinMode(encoder_A, INPUT_PULLUP);
   pinMode(encoder_B, INPUT_PULLUP);
