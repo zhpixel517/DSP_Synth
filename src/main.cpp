@@ -4,21 +4,14 @@
 static PlayEngine playEngine = PlayEngine();
 static EventQueue eventQueue = EventQueue();
 
-// enum Machine_State {
-//   Main_Menu = 0,
-//   SD_Select_Menu = 1,
-//   Piano_Mode = 2,
-//   Beat_Maker = 3,
-//   Cut_Songs = 4,
-//   Tool_Menu = 5
-// };
-
 void setup() {
   Serial.begin(115200);
 
   init_trellis_keys(eventQueue);
 
   displayInit();
+  CORE_PIN12_CONFIG = 2;
+
   playEngine.audioInit();
 
   // for (int i = 0; i < NUM_KEYS; i++) {
@@ -118,3 +111,65 @@ void loop() {
 //     if (changed) printf("Hello! ");
 //   }
 }
+
+
+
+
+
+
+// Testing different state machine items and logic:
+
+
+
+
+
+
+
+// #include "header.hpp"
+
+// enum Machine_State {
+//   Main_Menu = 0,
+//   SD_Select_Menu = 1,
+//   Piano_Mode = 2,
+//   Beat_Maker = 3,
+//   Cut_Songs = 4,
+//   Tool_Menu = 5
+// };
+
+// Machine_State state = Main_Menu;
+
+// void setup() {
+// }
+
+// void loop() {
+//   switch(state) {
+//     case Main_Menu:
+//       Serial.println("One");
+//       break;
+
+//     case SD_Select_Menu:
+//       Serial.println("Two");
+//       break;
+
+//     case Piano_Mode:
+//       Serial.println("Three");
+//       break;
+
+//     case Beat_Maker:
+//       Serial.println("Four");
+//       break;
+
+//     case Cut_Songs:
+//       Serial.println("Five");
+//       break;
+
+//     case Tool_Menu:
+//       Serial.println("Six");
+//       break;
+    
+//     default:
+//       Serial.println("Default");
+//       break;
+
+//   }
+// }

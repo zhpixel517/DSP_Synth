@@ -1,4 +1,5 @@
 #include "header.hpp"
+#include "config.hpp"
 
 static lv_obj_t * label;
 static lv_obj_t * volumeBar;

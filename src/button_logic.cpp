@@ -12,7 +12,7 @@ uint32_t color_2 = 10000;
 // Hue -> 0 = White, Hue -> 255 = True Color
 uint32_t hue = 0;
 uint32_t hue_2 = 255;
-uint32_t brightness = 1;
+uint32_t brightness = 4;
 uint32_t brightness_2 = 40;
 
 #define LED_ARRAY_1 0x2E
