@@ -32,9 +32,6 @@ void loop() {
   trellis.read();
   displayUpdate();
   displayAll();
-
-  playEngine.handlePitchUp(&pitchUpBtn);
-  playEngine.handlePitchDown(&pitchDownBtn);
   
   handleKeyEvents(eventQueue, playEngine);
 

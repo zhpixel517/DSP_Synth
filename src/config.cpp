@@ -16,7 +16,7 @@ const TrellisButton trellisButtons[NUM_KEYS] = {
 
     TrellisButton{InputKeyType::Generic, 0}, TrellisButton{InputKeyType::Generic, 0}, TrellisButton{InputKeyType::Generic, 0}, TrellisButton{InputKeyType::Generic, 0}, TrellisButton{InputKeyType::Generic, 0}, TrellisButton{InputKeyType::Generic, 0}, TrellisButton{InputKeyType::Generic, 0}, TrellisButton{InputKeyType::Generic, 0},
 
-    TrellisButton{InputKeyType::Generic, 0}, TrellisButton{InputKeyType::Generic, 0}, TrellisButton{InputKeyType::Generic, 0}, TrellisButton{InputKeyType::Generic, 0}, TrellisButton{InputKeyType::Generic, 0}, TrellisButton{InputKeyType::Generic, 0}, TrellisButton{InputKeyType::Generic, 0}, TrellisButton{InputKeyType::Generic, 0},
+    TrellisButton{InputKeyType::PitchDown, 0}, TrellisButton{InputKeyType::NoteKey, 1}, TrellisButton{InputKeyType::NoteKey, 3}, TrellisButton{InputKeyType::Generic, 0}, TrellisButton{InputKeyType::NoteKey, 6}, TrellisButton{InputKeyType::NoteKey, 8}, TrellisButton{InputKeyType::NoteKey, 10}, TrellisButton{InputKeyType::PitchUp, 0},
 
     TrellisButton{InputKeyType::NoteKey, 0}, TrellisButton{InputKeyType::NoteKey, 2}, TrellisButton{InputKeyType::NoteKey, 4}, TrellisButton{InputKeyType::NoteKey, 5}, TrellisButton{InputKeyType::NoteKey, 7}, TrellisButton{InputKeyType::NoteKey, 9}, TrellisButton{InputKeyType::NoteKey, 11}, TrellisButton{InputKeyType::NoteKey, 12}
     // bottom right is 0
