@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <SD.h>
 #include <Encoder.h>
-#include <Adafruit_ILI9341.h>
+#include <Adafruit_HX8357.h>  
 #include "debounced_button.hpp"
 
 #define DEBOUNCE_DELAY_MS 50
@@ -29,7 +29,7 @@ const int MAX_FILES = 100;
 #define TFT_CLK  13
 #define TFT_MISO -1 // not used
 
-static const uint32_t W = 320, H = 240;
+static const uint32_t W = 480, H = 320;
 
 // Types
 enum UIState {STATE_SYNTH, STATE_SD_MENU};
@@ -63,8 +63,8 @@ extern int pitchSteps;
 extern DebouncedButton pitchUpBtn;
 extern DebouncedButton pitchDownBtn;
 
-extern Adafruit_ILI9341 tft;
-extern uint16_t buf1[W * 20];
-extern uint16_t buf2[W * 20];
+extern Adafruit_HX8357 tft;            
+extern uint16_t buf1[W * H / 10];    
+extern uint16_t buf2[W * H / 10];  
 
 extern Button_Sound buttonFrequencies[NUM_KEYS];

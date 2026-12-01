@@ -36,6 +36,7 @@ Button_Sound buttonFrequencies[NUM_KEYS] = { // TODO: refactor to trellis button
 DebouncedButton pitchUpBtn(pitch_up);
 DebouncedButton pitchDownBtn(pitch_down);
 
-Adafruit_ILI9341 tft(TFT_CS, TFT_DC, TFT_MOSI, TFT_CLK, TFT_RST, TFT_MISO);
-uint16_t buf1[W * 20] __attribute__((aligned(4)));
-uint16_t buf2[W * 20] __attribute__((aligned(4)));
+// Adafruit_ILI9341 tft(TFT_CS, TFT_DC, TFT_MOSI, TFT_CLK, TFT_RST, TFT_MISO);
+Adafruit_HX8357 tft(TFT_CS, TFT_DC, TFT_RST);
+DMAMEM uint16_t buf1[W * H / 10] __attribute__((aligned(4)));  
+DMAMEM uint16_t buf2[W * H / 10] __attribute__((aligned(4))); 

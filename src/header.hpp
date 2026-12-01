@@ -5,7 +5,7 @@
 #include <lvgl.h>
 #include <SPI.h>
 #include <Adafruit_GFX.h>
-#include <Adafruit_ILI9341.h>
+#include <Adafruit_HX8357.h>  
 #include "Adafruit_NeoTrellis.h"
 #include <Array.h> 
 #include <Adafruit_NeoPixel.h>
