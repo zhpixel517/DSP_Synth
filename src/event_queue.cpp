@@ -25,11 +25,7 @@ bool EventQueue::consume_once(Event &out)
     }
     else
     {
-        out = Event {
-            .kind = EventType::EventQueueError,
-            .id = -1,
-            .value = -1,
-        };
+        out = Event{-1, -1};
         return false;
     }
 }

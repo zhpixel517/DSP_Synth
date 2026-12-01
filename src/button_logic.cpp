@@ -1,9 +1,10 @@
 #include "header.hpp"
 #include <cstdint>
-#include "button_logic.hpp"
-#include "event_queue.hpp"
+#include "header.hpp"
 
 static EventQueue* event_queue_ptr = nullptr;
+
+// ========= TRELLIS KEYPAD CONFIG ==========
 
 // Colors: 
 uint32_t color = 65000;
@@ -33,22 +34,6 @@ void basic_lighting() {
     trellis.show();
 }
 
-TrellisCallback on_trellis_key_event(keyEvent evt) {
-  Serial.println(evt.bit.NUM);
-  if (evt.bit.EDGE == SEESAW_KEYPAD_EDGE_RISING) {
-    trellis.setPixelColor(evt.bit.NUM, Adafruit_NeoPixel::ColorHSV(random(1000000), hue_2, brightness_2));
-    trellis.show();
-    Event e {EventType::NotePress, evt.bit.NUM, 1};
-    event_queue_ptr->push(e); // so clean
-  } else if (evt.bit.EDGE == SEESAW_KEYPAD_EDGE_FALLING) {
-    trellis.setPixelColor(evt.bit.NUM, Adafruit_NeoPixel::ColorHSV(color, hue, brightness));
-    trellis.show();
-    (void)event_queue_ptr->push(Event{EventType::NotePress, (int8_t)evt.bit.NUM, 0});
-  } 
-  return 0;
-}
-
-
 void init_trellis_keys(EventQueue& queue_ptr) {
   event_queue_ptr = &queue_ptr; // dependency injection
 
@@ -67,6 +52,51 @@ void init_trellis_keys(EventQueue& queue_ptr) {
   trellis.show();
 }
 
+TrellisCallback on_trellis_key_event(keyEvent evt) {
+  if (evt.bit.EDGE == SEESAW_KEYPAD_EDGE_RISING) {
+    trellis.setPixelColor(evt.bit.NUM, Adafruit_NeoPixel::ColorHSV(random(1000000), hue_2, brightness_2));
+    trellis.show();
+    Event e {evt.bit.NUM, 1};
+    event_queue_ptr->push(e); // so clean
+  } else if (evt.bit.EDGE == SEESAW_KEYPAD_EDGE_FALLING) {
+    trellis.setPixelColor(evt.bit.NUM, Adafruit_NeoPixel::ColorHSV(color, hue, brightness));
+    trellis.show();
+    Event e {evt.bit.NUM, 0};
+    event_queue_ptr->push(e);
+  } 
+  return 0;
+}
+
+// ========= EVENT HANDLING ==========
+
+
+void handleKeyEvents(EventQueue& event_queue, PlayEngine& playEngine) {
+  Event event;
+  while (event_queue.consume_once(event)) {
+    size_t id = (NUM_KEYS - 1) - event.id; 
+    // top left on the trellis board returns 31
+    // but in the [trellisButtons] map that position would be index 0.
+
+    TrellisButton button = trellisButtons[id];
+    switch (button.buttonType) {
+      case InputKeyType::NoteKey: {
+          playEngine.togglePlayNote(button.value, event.value);
+          break;
+      }
+      case InputKeyType::PitchUp: {
+        playEngine.handlePitchUp(&pitchUpBtn);
+        break;
+      } 
+      case InputKeyType::PitchDown: {
+        playEngine.handlePitchDown(&pitchDownBtn);
+        break;
+      }
+      case InputKeyType::EncoderUpdate: {
+        break;
+      }
+    }
+  }
+}
 
 // trellis.begin() -> Init
 // trellis.setPixelColor(i, color) -> Color change
