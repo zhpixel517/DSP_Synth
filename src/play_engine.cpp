@@ -141,17 +141,16 @@ void PlayEngine::setSongSpeed(float ratio) {
 void PlayEngine::playFile(const char* name) { playWav1.play(name); }
 
 void PlayEngine::applyPitch() {
-  float ratio = pow(2.0, pitchStepCounter / 12.0);
+  float ratio = pow(2.0, pitchStepCounter / 6.0);
 
-  for (int i = 0; i < NUM_KEYS; i++) {
+  for (int i = 0; i < NUM_NOTE_KEYS; i++) {
     setKeyFrequency(i, noteFrequencies[i] * ratio);   // notes
   }
-//   PlayEngine::setSongSpeed(ratio);                                  // songs
 }
 
 void PlayEngine::handlePitchUp(DebouncedButton* button) {
 
-  if (button->pressed() && pitchStepCounter < NUM_NOTE_KEYS) {
+  if (pitchStepCounter < NUM_NOTE_KEYS) {
     pitchStepCounter++;
     applyPitch();
   }
@@ -159,7 +158,7 @@ void PlayEngine::handlePitchUp(DebouncedButton* button) {
 
 void PlayEngine::handlePitchDown(DebouncedButton* button) {
 
-  if (button->pressed() && pitchStepCounter > -NUM_NOTE_KEYS) {
+  if (pitchStepCounter > -NUM_NOTE_KEYS) {
     pitchStepCounter--;
     applyPitch();
   }
