@@ -81,6 +81,7 @@ const int MAX_FILES = 100;
 #define TFT_CLK  13
 #define TFT_MISO -1 // not used
 
+// screen width and height
 static const uint32_t W = 480, H = 320;
 
 // Types
