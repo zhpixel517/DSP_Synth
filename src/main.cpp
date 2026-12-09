@@ -31,6 +31,7 @@ void setup() {
 void loop() {
   trellis.read();
   displayUpdate();
+  displayAll();
   
   handleKeyEvents(eventQueue, playEngine);
 

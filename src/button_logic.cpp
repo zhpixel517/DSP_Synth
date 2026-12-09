@@ -32,6 +32,8 @@ enum class Color : uint8_t {
   Blue,
   Green,
   DarkBlue,
+  Purple,
+  Dim,
   Count, // neat trick that I learned, accessing Color::Count will give the length of enum class
 };
 
@@ -49,6 +51,8 @@ const KeyColorHSV colors[(size_t)Color::Count] = {
     {43691, 100, 40}, // Blue
     {21845, 255, 40}, // Green
     {43691, 255, 30}, // Dark blue
+    {50972, 255, 25}, // Purple  
+    {0, 0, 1}, // Dim  
 };
 
 uint32_t get_color(Color c) {
@@ -66,13 +70,15 @@ void init_key_colors()
   const uint32_t blue = get_color(Color::Blue);
   const uint32_t green = get_color(Color::Green);
   const uint32_t darkBlue = get_color(Color::DarkBlue);
+  const uint32_t purple = get_color(Color::Purple);
+  const uint32_t dim = get_color(Color::Dim);
 
   uint32_t defaultKeyColors[NUM_KEYS] = {
-      off, off, off, off, off, off, off, off,
+      dim, dim, dim, dim, dim, dim, dim, dim,
 
-      off, off, off, off, off, off, off, off,
+      dim, dim, dim, dim, dim, dim, dim, dim,
 
-      red, darkBlue, darkBlue, white, darkBlue, darkBlue, darkBlue, green,
+      red, purple, purple, white, purple, purple, purple, green,
 
       white, white, white, white, white, white, white, white
   };
